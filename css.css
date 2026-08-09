@@ -667,3 +667,380 @@ color:#2563eb;
 .admin-testimony-person{display:flex;align-items:center;gap:9px}
 .admin-testimony-person img,.admin-testimony-person>span{width:38px;height:38px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#eef2ff;color:#6366f1}
 @media(max-width:600px){.testimony-form-wrap{padding:22px 17px;border-radius:17px}.testimony-photo-upload{align-items:flex-start}.testimony-form-header h3{font-size:21px}.testimony-photo-preview{width:76px;height:76px;flex-basis:76px}}
+
+
+/* =========================================================
+   ADMIN DASHBOARD - MOBILE RESPONSIVE FIX
+========================================================= */
+
+/* Prevent the whole admin page from creating horizontal scroll */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   TABLETS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+    }
+
+    .sidebar .logo,
+    .sidebar .logo-text,
+    .sidebar h2,
+    .sidebar .brand-name {
+        display: none;
+    }
+
+    .sidebar a,
+    .sidebar button {
+        justify-content: center;
+        padding: 14px 5px;
+        font-size: 0;
+    }
+
+    .sidebar a i,
+    .sidebar button i {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .main-content,
+    .content,
+    .dashboard-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        max-width: calc(100% - 75px);
+    }
+
+    .dashboard-grid,
+    .stats-grid,
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   MOBILE PHONES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+
+    /* -------------------------
+       SIDEBAR
+    ------------------------- */
+
+    .sidebar {
+        position: fixed;
+
+        left: 0;
+        top: 0;
+        bottom: 0;
+
+        width: 62px;
+        min-width: 62px;
+
+        height: 100vh;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        z-index: 999;
+    }
+
+
+    /* Hide sidebar text */
+
+    .sidebar span,
+    .sidebar .menu-text,
+    .sidebar .nav-text,
+    .sidebar .logo-text,
+    .sidebar .brand-name,
+    .sidebar h2,
+    .sidebar p {
+        display: none !important;
+    }
+
+
+    /* Logo */
+
+    .sidebar img {
+        width: 42px;
+        height: 42px;
+
+        object-fit: contain;
+
+        margin: 10px auto;
+        display: block;
+    }
+
+
+    /* Menu links */
+
+    .sidebar a,
+    .sidebar button {
+
+        width: 100%;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 14px 0;
+
+        margin: 3px 0;
+
+        font-size: 0;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        border-radius: 10px;
+    }
+
+
+    .sidebar a i,
+    .sidebar button i {
+
+        margin: 0 !important;
+
+        font-size: 20px;
+
+        display: block;
+    }
+
+
+    /* -------------------------
+       MAIN CONTENT
+    ------------------------- */
+
+    .main-content,
+    .content,
+    .dashboard-content {
+
+        margin-left: 62px !important;
+
+        width: calc(100% - 62px) !important;
+
+        max-width: calc(100% - 62px) !important;
+
+        min-width: 0 !important;
+
+        padding: 15px !important;
+
+        box-sizing: border-box;
+    }
+
+
+    /* -------------------------
+       DASHBOARD HEADER
+    ------------------------- */
+
+    .dashboard-header,
+    .page-header {
+
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .dashboard-header h1,
+    .page-header h1 {
+
+        font-size: 24px;
+
+        line-height: 1.3;
+
+        margin: 0;
+    }
+
+
+    /* -------------------------
+       STATISTICS CARDS
+    ------------------------- */
+
+    .dashboard-grid,
+    .stats-grid,
+    .cards-grid {
+
+        width: 100% !important;
+
+        display: grid !important;
+
+        grid-template-columns: 1fr !important;
+
+        gap: 16px !important;
+
+        margin: 0 !important;
+    }
+
+
+    /* Individual cards */
+
+    .stat-card,
+    .dashboard-card,
+    .card {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        box-sizing: border-box;
+
+        margin: 0 !important;
+
+        padding: 25px 15px;
+    }
+
+
+    /* Icons */
+
+    .stat-card i,
+    .dashboard-card i {
+
+        font-size: 32px;
+    }
+
+
+    /* Numbers */
+
+    .stat-card h2,
+    .dashboard-card h2 {
+
+        font-size: 26px;
+    }
+
+
+    /* -------------------------
+       TABLES
+    ------------------------- */
+
+    .table-container {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        overflow-x: auto;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+    table {
+
+        min-width: 650px;
+    }
+
+
+    /* -------------------------
+       FORMS
+    ------------------------- */
+
+    form {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+    }
+
+
+    input,
+    textarea,
+    select {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        box-sizing: border-box;
+    }
+
+
+    /* -------------------------
+       BUTTONS
+    ------------------------- */
+
+    button {
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+    }
+
+
+    /* -------------------------
+       MODALS
+    ------------------------- */
+
+    .modal {
+
+        width: calc(100% - 30px) !important;
+
+        max-width: calc(100% - 30px) !important;
+
+        margin: 15px;
+    }
+
+
+    /* -------------------------
+       IMAGES
+    ------------------------- */
+
+    img {
+
+        max-width: 100%;
+
+        height: auto;
+    }
+
+
+    /* -------------------------
+       REMOVE HORIZONTAL
+       OVERFLOW FROM GRIDS
+    ------------------------- */
+
+    .row,
+    .grid,
+    .dashboard-row {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+    }
+
+}
