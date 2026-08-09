@@ -1853,3 +1853,135 @@ header nav ul {
     }
 
 }
+
+/* =========================================================
+   UPCOMING EVENTS - RESPONSIVE
+========================================================= */
+
+/* Event container */
+#events,
+#upcoming-events,
+.upcoming-events,
+.events-section {
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+
+/* Event cards */
+.event-card,
+.upcoming-event,
+.event-item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* Event banner */
+.event-card img,
+.upcoming-event img,
+.event-item img,
+.event-banner,
+.event-card .banner,
+.upcoming-event .banner {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+
+    object-fit: cover;
+
+    box-sizing: border-box;
+}
+
+
+/* Event content */
+.event-card-content,
+.upcoming-event-content,
+.event-content {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MOBILE EVENTS
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #events,
+    #upcoming-events,
+    .upcoming-events,
+    .events-section {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 15px;
+        box-sizing: border-box;
+    }
+
+
+    .event-card,
+    .upcoming-event,
+    .event-item {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        overflow: hidden;
+    }
+
+
+    .event-card img,
+    .upcoming-event img,
+    .event-item img,
+    .event-banner,
+    .event-card .banner,
+    .upcoming-event .banner {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        object-fit: contain;
+
+        display: block;
+    }
+
+
+    .event-card-content,
+    .upcoming-event-content,
+    .event-content {
+
+        padding: 15px !important;
+
+        width: 100% !important;
+
+        box-sizing: border-box;
+    }
+
+
+    .event-card h3,
+    .upcoming-event h3,
+    .event-item h3 {
+
+        font-size: 20px;
+
+        line-height: 1.35;
+
+        word-wrap: break-word;
+    }
+
+}
