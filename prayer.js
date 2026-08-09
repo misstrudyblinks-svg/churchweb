@@ -1,394 +1,586 @@
-// ======================================
+// ==========================================
 // THE CALL PRAYER MINISTRY
-// PRAYER REQUEST MANAGEMENT SYSTEM
-// ======================================
+// PRAYER REQUEST SYSTEM
+// ==========================================
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    deleteDoc,
+    updateDoc,
+    doc,
+    orderBy,
+    query,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
 
+// ==========================================
+// FIREBASE CONFIG
+// ==========================================
 
-// GET PRAYER REQUESTS
+const firebaseConfig = {
 
-function getPrayerRequests(){
+    apiKey: "AIzaSyDcHbZy4WhAknGcKivjya5uRbvKDA9-XCM",
 
-    return JSON.parse(
-        localStorage.getItem("prayerRequests")
-    ) || [];
+    authDomain: "tcpmweb.firebaseapp.com",
 
-}
+    projectId: "tcpmweb",
+
+    storageBucket: "tcpmweb.firebasestorage.app",
+
+    messagingSenderId: "152775909902",
+
+    appId: "1:152775909902:web:878d2ad6cd57f8bfc9d25f",
+
+    measurementId: "G-SECLPGFH74"
+
+};
 
 
+// ==========================================
+// INITIALIZE FIREBASE
+// ==========================================
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
 
 
-// SAVE REQUESTS
+// ==========================================
+// MEMBER PRAYER REQUEST FORM
+// ==========================================
 
-function savePrayerRequests(data){
+const prayerForm =
+    document.getElementById("prayerRequestForm");
 
-    localStorage.setItem(
-        "prayerRequests",
-        JSON.stringify(data)
+
+if (prayerForm) {
+
+    prayerForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById(
+                    "prayerName"
+                ).value.trim();
+
+
+            const phone =
+                document.getElementById(
+                    "prayerPhone"
+                ).value.trim();
+
+
+            const request =
+                document.getElementById(
+                    "prayerMessage"
+                ).value.trim();
+
+
+            if (!name || !phone || !request) {
+
+                alert(
+                    "Please complete all fields."
+                );
+
+                return;
+
+            }
+
+
+            const button =
+                document.getElementById(
+                    "prayerSubmitBtn"
+                );
+
+
+            button.disabled = true;
+
+            button.innerHTML =
+                '<i class="fa fa-spinner fa-spin"></i> Sending...';
+
+
+            try {
+
+                await addDoc(
+                    collection(
+                        db,
+                        "prayerRequests"
+                    ),
+                    {
+
+                        name: name,
+
+                        phone: phone,
+
+                        request: request,
+
+                        status: "Pending",
+
+                        createdAt:
+                            serverTimestamp()
+
+                    }
+                );
+
+
+                alert(
+                    "Your prayer request has been submitted successfully. God bless you."
+                );
+
+
+                prayerForm.reset();
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Prayer request error:",
+                    error
+                );
+
+
+                alert(
+                    "Unable to submit your prayer request. Please try again."
+                );
+
+            }
+
+
+            button.disabled = false;
+
+            button.innerHTML =
+                '<i class="fa fa-paper-plane"></i> Submit Request';
+
+        }
     );
 
 }
 
 
-
-
-// GENERATE ID
-
-function generatePrayerID(){
-
-    let requests =
-    getPrayerRequests();
-
-
-    return "PR" +
-    String(requests.length + 1)
-    .padStart(3,"0");
-
-}
-
-
-
-
-
-// ======================================
-// SUBMIT PRAYER REQUEST FROM HOMEPAGE
-// ======================================
-
-
-const prayerForm =
-document.querySelector(
-".prayer form"
-);
-
-
-
-if(prayerForm){
-
-
-prayerForm.addEventListener(
-"submit",
-
-function(e){
-
-
-e.preventDefault();
-
-
-
-const inputs =
-prayerForm.querySelectorAll(
-"input,textarea"
-);
-
-
-
-let request = {
-
-
-id:
-generatePrayerID(),
-
-
-name:
-inputs[0].value,
-
-
-phone:
-inputs[1].value,
-
-
-message:
-inputs[2].value,
-
-
-status:
-"Pending",
-
-
-date:
-new Date().toLocaleDateString()
-
-
-};
-
-
-
-
-let requests =
-getPrayerRequests();
-
-
-
-requests.push(request);
-
-
-
-savePrayerRequests(
-requests
-);
-
-
-
-alert(
-"Your prayer request has been submitted"
-);
-
-
-
-prayerForm.reset();
-
-
-
-}
-
-);
-
-
-}
-
-
-
-
-
-
-
-
-// ======================================
-// DISPLAY REQUESTS IN ADMIN
-// ======================================
-
+// ==========================================
+// ADMIN PRAYER REQUESTS
+// ==========================================
 
 const prayerTable =
-document.querySelector(
-".table-container tbody"
-);
+    document.querySelector(
+        ".table-container tbody"
+    );
 
 
+async function displayPrayerRequests() {
 
-function displayPrayerRequests(){
+    if (!prayerTable) {
 
+        return;
 
-if(!prayerTable)return;
+    }
 
 
+    prayerTable.innerHTML = `
 
-let requests =
-getPrayerRequests();
+        <tr>
 
+            <td colspan="6"
+                style="text-align:center;padding:30px;">
 
+                <i class="fa fa-spinner fa-spin"></i>
+                Loading prayer requests...
 
-prayerTable.innerHTML="";
+            </td>
 
+        </tr>
 
+    `;
 
-requests.forEach(item=>{
 
+    try {
 
-prayerTable.innerHTML += `
+        const prayerQuery = query(
+            collection(
+                db,
+                "prayerRequests"
+            ),
+            orderBy(
+                "createdAt",
+                "desc"
+            )
+        );
 
 
-<tr>
+        const snapshot =
+            await getDocs(prayerQuery);
 
 
-<td>
+        prayerTable.innerHTML = "";
 
-${item.name}
 
-</td>
+        if (snapshot.empty) {
 
+            prayerTable.innerHTML = `
 
-<td>
+                <tr>
 
-${item.phone}
+                    <td colspan="6"
+                        style="text-align:center;padding:30px;">
 
-</td>
+                        No prayer requests yet.
 
+                    </td>
 
-<td>
+                </tr>
 
-${item.message}
+            `;
 
-</td>
+            return;
 
+        }
 
-<td>
 
-${item.date}
+        snapshot.forEach(
+            function (prayerDoc) {
 
-</td>
+                const prayer =
+                    prayerDoc.data();
 
 
-<td>
+                const id =
+                    prayerDoc.id;
 
 
-<span class="pending">
+                let date = "—";
 
-${item.status}
 
-</span>
+                if (prayer.createdAt) {
 
+                    date =
+                        prayer.createdAt
+                            .toDate()
+                            .toLocaleDateString(
+                                "en-GB",
+                                {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric"
+                                }
+                            );
 
-</td>
+                }
 
 
-<td>
+                const status =
+                    prayer.status ||
+                    "Pending";
 
 
-<button class="edit"
-onclick="completePrayer('${item.id}')">
+                const statusClass =
+                    status.toLowerCase() ===
+                    "prayed"
+                        ? "approved"
+                        : "pending";
 
 
-<i class="fa fa-check"></i>
+                prayerTable.innerHTML += `
 
+                    <tr>
 
-</button>
+                        <td>
+                            ${escapeHTML(
+                                prayer.name || ""
+                            )}
+                        </td>
 
 
+                        <td>
+                            ${escapeHTML(
+                                prayer.phone || ""
+                            )}
+                        </td>
 
-<button class="delete"
-onclick="deletePrayer('${item.id}')">
 
+                        <td>
+                            ${escapeHTML(
+                                prayer.request || ""
+                            )}
+                        </td>
 
-<i class="fa fa-trash"></i>
 
+                        <td>
+                            ${date}
+                        </td>
 
-</button>
 
+                        <td>
 
+                            <span class="${statusClass}">
+                                ${status}
+                            </span>
 
-</td>
+                        </td>
 
 
-</tr>
+                        <td>
 
+                            <button
+                                class="view"
+                                onclick="viewPrayerRequest('${id}')">
 
-`;
+                                <i class="fa fa-eye"></i>
 
+                            </button>
 
 
-});
+                            <button
+                                class="edit"
+                                onclick="markPrayerAsPrayed('${id}')">
 
+                                <i class="fa fa-check"></i>
+
+                            </button>
+
+
+                            <button
+                                class="delete"
+                                onclick="deletePrayerRequest('${id}')">
+
+                                <i class="fa fa-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Error loading prayer requests:",
+            error
+        );
+
+
+        prayerTable.innerHTML = `
+
+            <tr>
+
+                <td colspan="6"
+                    style="text-align:center;color:red;padding:30px;">
+
+                    Unable to load prayer requests.
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
 
 }
 
 
+// ==========================================
+// VIEW PRAYER REQUEST
+// ==========================================
+
+window.viewPrayerRequest =
+    async function (id) {
+
+        try {
+
+            const snapshot =
+                await getDocs(
+                    collection(
+                        db,
+                        "prayerRequests"
+                    )
+                );
+
+
+            snapshot.forEach(
+                function (item) {
+
+                    if (item.id === id) {
+
+                        const prayer =
+                            item.data();
+
+
+                        alert(
+
+                            "Name: " +
+                            prayer.name +
+
+                            "\n\nPhone: " +
+                            prayer.phone +
+
+                            "\n\nPrayer Request:\n" +
+                            prayer.request
+
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+        }
+
+    };
+
+
+// ==========================================
+// MARK AS PRAYED
+// ==========================================
+
+window.markPrayerAsPrayed =
+    async function (id) {
+
+        try {
+
+            await updateDoc(
+
+                doc(
+                    db,
+                    "prayerRequests",
+                    id
+                ),
+
+                {
+                    status: "Prayed"
+                }
+
+            );
+
+
+            alert(
+                "Prayer request marked as prayed for."
+            );
+
+
+            displayPrayerRequests();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+
+            alert(
+                "Unable to update prayer request."
+            );
+
+        }
+
+    };
+
+
+// ==========================================
+// DELETE PRAYER REQUEST
+// ==========================================
+
+window.deletePrayerRequest =
+    async function (id) {
+
+        const confirmDelete =
+            confirm(
+                "Are you sure you want to delete this prayer request?"
+            );
+
+
+        if (!confirmDelete) {
+
+            return;
+
+        }
+
+
+        try {
+
+            await deleteDoc(
+
+                doc(
+                    db,
+                    "prayerRequests",
+                    id
+                )
+
+            );
+
+
+            alert(
+                "Prayer request deleted."
+            );
+
+
+            displayPrayerRequests();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+
+            alert(
+                "Unable to delete prayer request."
+            );
+
+        }
+
+    };
+
+
+// ==========================================
+// SECURITY - ESCAPE HTML
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+// ==========================================
+// START ADMIN DISPLAY
+// ==========================================
 
 displayPrayerRequests();
-
-
-
-
-
-
-
-// ======================================
-// MARK AS COMPLETED
-// ======================================
-
-
-function completePrayer(id){
-
-
-let requests =
-getPrayerRequests();
-
-
-
-requests.forEach(item=>{
-
-
-if(item.id === id){
-
-item.status =
-"Completed";
-
-}
-
-
-});
-
-
-
-savePrayerRequests(
-requests
-);
-
-
-
-displayPrayerRequests();
-
-
-}
-
-
-
-
-
-
-
-
-// ======================================
-// DELETE REQUEST
-// ======================================
-
-
-function deletePrayer(id){
-
-
-let requests =
-getPrayerRequests();
-
-
-
-requests =
-requests.filter(
-
-item=>item.id !== id
-
-);
-
-
-
-savePrayerRequests(
-requests
-);
-
-
-
-displayPrayerRequests();
-
-
-
-alert(
-"Prayer Request Deleted"
-);
-
-
-}
-
-
-
-
-
-
-
-// ======================================
-// DASHBOARD COUNT
-// ======================================
-
-
-const cards =
-document.querySelectorAll(
-".card h2"
-);
-
-
-
-if(cards.length > 2){
-
-
-cards[2].innerHTML =
-getPrayerRequests().length;
-
-
-}

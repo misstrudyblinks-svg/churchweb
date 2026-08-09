@@ -618,31 +618,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <section id="prayer" class="prayer">
 
+    <h2>Send Your Prayer Request</h2>
 
-<h2>
-Send Your Prayer Request
-</h2>
+    <form id="prayerRequestForm">
 
+        <input
+            type="text"
+            id="prayerName"
+            placeholder="Your Name"
+            required
+        >
 
-<form>
+        <input
+            type="tel"
+            id="prayerPhone"
+            placeholder="Phone Number"
+            required
+        >
 
+        <textarea
+            id="prayerMessage"
+            placeholder="Your Prayer Request"
+            rows="5"
+            required
+        ></textarea>
 
-<input type="text" placeholder="Your Name">
+        <button type="submit" id="prayerSubmitBtn">
+            <i class="fa fa-paper-plane"></i>
+            Submit Request
+        </button>
 
-
-<input type="tel" placeholder="Phone Number">
-
-
-<textarea placeholder="Your Prayer Request"></textarea>
-
-
-<button>
-Submit Request
-</button>
-
-
-</form>
-
+    </form>
 
 </section>
 
