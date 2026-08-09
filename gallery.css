@@ -1,0 +1,326 @@
+/* =====================================================
+   CHURCH GALLERY - MAIN WEBSITE
+   ===================================================== */
+
+#gallery .gallery {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+
+    padding: 10px 0;
+}
+
+/* Every gallery item */
+#gallery .gallery > * {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover */
+#gallery .gallery > *:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(91, 33, 182, 0.20);
+}
+
+/* Images generated inside the gallery */
+#gallery .gallery img {
+    width: 100%;
+    height: 250px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 16px 16px 0 0;
+
+    transition: transform 0.4s ease;
+}
+
+#gallery .gallery > *:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Text underneath gallery image */
+#gallery .gallery h3 {
+    margin: 0;
+    padding: 15px 16px 5px;
+
+    color: #5b21b6;
+    font-size: 19px;
+}
+
+#gallery .gallery p {
+    margin: 0;
+    padding: 0 16px 18px;
+
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   MAIN WEBSITE - TABLET
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    #gallery .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #gallery .gallery img {
+        height: 210px;
+    }
+}
+
+
+/* =====================================================
+   MAIN WEBSITE - PHONE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    #gallery {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #gallery .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+        width: 100%;
+    }
+
+    #gallery .gallery > * {
+        border-radius: 12px;
+    }
+
+    #gallery .gallery img {
+        height: 150px;
+        border-radius: 12px 12px 0 0;
+    }
+
+    #gallery .gallery h3 {
+        font-size: 15px;
+        padding: 10px 10px 4px;
+    }
+
+    #gallery .gallery p {
+        font-size: 12px;
+        padding: 0 10px 12px;
+    }
+
+    #gallery .gallery > *:hover {
+        transform: none;
+    }
+
+    #gallery .gallery > *:hover img {
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+    #gallery .gallery {
+        gap: 8px;
+    }
+
+    #gallery .gallery img {
+    height: 150px;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+    #gallery .gallery h3 {
+        font-size: 14px;
+    }
+
+    #gallery .gallery p {
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================================
+   ADMIN GALLERY
+   ===================================================== */
+
+.main-content .gallery-grid {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+
+    overflow: visible;
+}
+
+
+/* Admin gallery cards */
+.main-content .gallery-grid > * {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    padding: 0;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s ease;
+}
+
+.main-content .gallery-grid > *:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(91, 33, 182, 0.18);
+}
+
+
+/* Admin images */
+.main-content .gallery-grid img {
+    width: 100%;
+    height: 230px;
+    display: block;
+
+    /* Never crop people's faces */
+    object-fit: contain;
+
+    background: #f5f5f5;
+}
+
+
+/* Everything after the image goes BELOW it */
+.main-content .gallery-grid h3,
+.main-content .gallery-grid h4,
+.main-content .gallery-grid p,
+.main-content .gallery-grid button,
+.main-content .gallery-grid .delete,
+.main-content .gallery-grid .gallery-info {
+    position: static;
+}
+
+
+/* Admin title */
+.main-content .gallery-grid h3,
+.main-content .gallery-grid h4 {
+    color: #5b21b6;
+    margin: 12px 15px 5px;
+}
+
+
+/* Admin description */
+.main-content .gallery-grid p {
+    margin: 0 15px 12px;
+    color: #666;
+    line-height: 1.5;
+}
+
+
+/* Admin buttons */
+.main-content .gallery-grid button {
+    margin: 8px 15px 15px;
+    align-self: flex-start;
+}
+
+
+/* =====================================================
+   ADMIN GALLERY - TABLET
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .main-content .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .main-content .gallery-grid img {
+        height: 200px;
+    }
+}
+
+
+/* =====================================================
+   ADMIN GALLERY - PHONE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .main-content .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+        width: 100%;
+        padding: 0;
+    }
+
+    .main-content .gallery-grid > * {
+        border-radius: 12px;
+    }
+
+   .main-content .gallery-grid img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+    .main-content .gallery-grid h3,
+    .main-content .gallery-grid h4 {
+        font-size: 14px;
+        margin: 9px 10px 4px;
+    }
+
+    .main-content .gallery-grid p {
+        font-size: 12px;
+        margin: 0 10px 10px;
+    }
+
+    .main-content .gallery-grid button {
+        font-size: 12px;
+        margin: 5px 10px 10px;
+    }
+}
+
+
+/* =====================================================
+   STOP GALLERY FROM CAUSING HORIZONTAL SCROLL
+   ===================================================== */
+
+#gallery,
+#gallery .gallery,
+.main-content,
+.main-content .gallery-grid {
+    max-width: 100%;
+    box-sizing: border-box;
+}

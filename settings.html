@@ -134,6 +134,7 @@ System Settings
 <label>Church Name</label>
 
 <input type="text"
+id="churchName"
 value="The Call Prayer Ministry">
 
 </div>
@@ -144,7 +145,9 @@ value="The Call Prayer Ministry">
 
 <label>Church Logo</label>
 
-<input type="file">
+<input type="file"
+id="churchLogo"
+accept="image/*">
 
 </div>
 
@@ -163,6 +166,7 @@ value="The Call Prayer Ministry">
 <label>Pastor Name</label>
 
 <input type="text"
+id="pastor"
 placeholder="Enter pastor name">
 
 </div>
@@ -174,6 +178,7 @@ placeholder="Enter pastor name">
 <label>Pastor Position</label>
 
 <input type="text"
+id="pastorPosition"
 placeholder="Senior Pastor">
 
 </div>
@@ -189,7 +194,8 @@ placeholder="Senior Pastor">
 
 <label>Church Vision</label>
 
-<textarea rows="4"></textarea>
+<textarea id="vision" rows="4"></textarea>
+
 
 </div>
 
@@ -200,7 +206,7 @@ placeholder="Senior Pastor">
 
 <label>Church Mission</label>
 
-<textarea rows="4"></textarea>
+<textarea id="mission" rows="4"></textarea>
 
 </div>
 
@@ -222,8 +228,8 @@ Service Information
 <label>Sunday Service Time</label>
 
 <input type="text"
+id="sundayService"
 placeholder="9:00 AM">
-
 </div>
 
 
@@ -233,6 +239,7 @@ placeholder="9:00 AM">
 <label>Prayer Meeting Time</label>
 
 <input type="text"
+id="prayerMeeting"
 placeholder="Wednesday 6:00 PM">
 
 </div>
@@ -257,7 +264,8 @@ Contact Information
 
 <label>Phone Number</label>
 
-<input type="tel">
+<input type="tel"
+id="phone">
 
 </div>
 
@@ -267,7 +275,8 @@ Contact Information
 
 <label>Email Address</label>
 
-<input type="email">
+<input type="email"
+id="email">
 
 </div>
 
@@ -281,7 +290,7 @@ Contact Information
 
 <label>Church Address</label>
 
-<textarea rows="3"></textarea>
+<textarea id="address" rows="3"></textarea>
 
 </div>
 
@@ -311,6 +320,7 @@ Save Settings
 <!-- <script src="prayer.js"></script> -->
 <script type="module" src="firebase-auth.js"></script>
 <script src="database.js"></script>
+<script type="module" src="settings.js"></script>
 </body>
 
 </html>

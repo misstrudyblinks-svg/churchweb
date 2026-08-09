@@ -294,7 +294,106 @@ Church Gallery
 
 <div class="gallery"></div>
 
+<script>
+/* =========================================
+   GALLERY FULL-SIZE IMAGE VIEWER
+========================================= */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Create the lightbox
+    const lightbox = document.createElement("div");
+
+    lightbox.className = "gallery-lightbox";
+
+    lightbox.innerHTML = `
+        <button class="gallery-lightbox-close" aria-label="Close">
+            &times;
+        </button>
+
+        <img src="" alt="Full size gallery image">
+    `;
+
+    document.body.appendChild(lightbox);
+
+
+    const lightboxImage = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector(".gallery-lightbox-close");
+
+
+    // Open image
+    document.addEventListener("click", function (event) {
+
+        const image = event.target.closest("#gallery .gallery img");
+
+        if (!image) {
+            return;
+        }
+
+        lightboxImage.src = image.src;
+
+        lightboxImage.alt = image.alt || "Church gallery image";
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+    });
+
+
+    // Close button
+    closeButton.addEventListener("click", function () {
+
+        closeLightbox();
+
+    });
+
+
+    // Click outside the image
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    // ESC key
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    // Close function
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+        // Clear image after animation
+        setTimeout(function () {
+
+            if (!lightbox.classList.contains("active")) {
+
+                lightboxImage.src = "";
+
+            }
+
+        }, 300);
+
+    }
+
+});
+</script>
 </section>
 
 <br>
