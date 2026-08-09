@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sermons | The Call Prayer Ministry</title>
+
+<link rel="stylesheet" href="css.css">
+<link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="images/BIPX3551.JPG">
+
+<h2>The Call Prayer Ministry</h2>
+
+</div>
+
+
+
+<ul class="menu">
+
+<li>
+<a href="dashboard.html">
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="members.html">
+<i class="fa fa-users"></i>
+Members
+</a>
+</li>
+
+
+<li>
+<a href="events.html">
+<i class="fa fa-calendar"></i>
+Events
+</a>
+</li>
+
+
+<li class="active">
+<a href="sermons.html">
+<i class="fa fa-microphone"></i>
+Sermons
+</a>
+</li>
+
+
+<li>
+<a href="gallery.html">
+<i class="fa fa-image"></i>
+Gallery
+</a>
+</li>
+
+
+<li>
+<a href="login.html">
+<i class="fa fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+<!-- Main Content -->
+
+
+<div class="main-content">
+
+
+
+<div class="topbar">
+
+<h2>
+<i class="fa fa-microphone"></i>
+Sermon Management
+</h2>
+
+
+</div>
+
+
+
+
+
+<!-- Add Sermon Form -->
+
+
+<div class="form-container">
+
+
+<h2>Add New Sermon</h2>
+
+
+<form id="sermon-form">
+
+
+<div class="row">
+
+
+<div class="input-group">
+
+<label>Sermon Title</label>
+
+<input name="title" type="text"
+placeholder="Enter sermon title" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Preacher Name</label>
+
+<input name="preacher" type="text"
+placeholder="Enter preacher name" required>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="row">
+
+
+<div class="input-group">
+
+<label>Sermon Date</label>
+
+<input name="date" type="date" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Sermon Category</label>
+
+<select name="category">
+
+<option>Sunday Service</option>
+
+<option>Bible Study</option>
+
+<option>Prayer Meeting</option>
+
+<option>Conference</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+<label>Sermon Description</label>
+
+<textarea name="description" rows="5"
+placeholder="Write sermon summary..."></textarea>
+
+</div>
+
+
+
+
+
+<div class="row">
+
+
+<div class="input-group">
+
+<label>Audio URL (optional)</label>
+
+<input type="url" name="audio" placeholder="Audio URL (optional)">
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Video Link</label>
+
+<input name="video" type="url"
+placeholder="YouTube link">
+
+</div>
+
+
+</div>
+
+
+
+<button class="save">
+
+<i class="fa fa-upload"></i>
+Publish Sermon
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Sermon List -->
+
+
+<div class="table-container">
+
+
+<h2>Published Sermons</h2>
+
+
+
+<table id="sermons-table">
+
+
+<thead>
+
+<tr>
+
+<th>Title</th>
+
+<th>Preacher</th>
+
+<th>Date</th>
+
+<th>Category</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody><tr><td colspan="5">Loading sermons...</td></tr></tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+</div>
+
+<!-- <script src="announcements.js"></script> -->
+<!-- <script src="prayer.js"></script> -->
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+
+</body>
+</html>

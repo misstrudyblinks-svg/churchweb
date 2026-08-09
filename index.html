@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Call Prayer Ministry</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Navigation -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+
+<img src="images/BIPX3551.JPG">
+
+<h2>The Call Prayer Ministry</h2>
+
+</div>
+
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="#ministries">Ministries</a></li>
+
+<li><a href="#sermons">Sermons</a></li>
+
+<li><a href="#events">Events</a></li>
+
+<li><a href="#gallery">Gallery</a></li>
+
+<li><a href="aboutus.html">About Us</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+<li><a href="dashboard.html">Admin</a></li>
+
+
+</ul>
+
+
+</nav>
+
+</header>
+
+
+
+
+<!-- Hero -->
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+
+<h1>
+The Call Prayer Ministry
+</h1>
+<h2 style="font-size: 30px;">
+    House of <span style="color: red; font-size: xx-large;">REFUGE</span> just a Step.
+</h2>
+<br>
+<p>
+A place of prayer, worship, faith and transformation.
+</p>
+
+
+<a href="#prayer" class="hero-btn">
+Request Prayer
+</a>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- Welcome -->
+
+<section class="welcome">
+
+
+<h2>
+Welcome To Our Church
+</h2>
+
+
+<p>
+
+We are a ministry committed to seeking God through prayer,
+teaching His word, and building a community of faith and love.
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- Services -->
+
+<section class="services">
+
+
+<h2>
+Our Services
+</h2>
+
+
+<div class="service-box">
+
+
+<div>
+<i class="fa fa-church"></i>
+<h3>Sunday Service</h3>
+<p>9:00 AM</p>
+</div>
+
+
+
+<div>
+<i class="fa fa-hands-praying"></i>
+<h3>Prayers and </h3>
+<p>Wednesday 8:00 AM</p>
+</div>
+
+
+
+<div>
+<i class="fa fa-book-bible"></i>
+<h3>Bible Study</h3>
+<p>Friday 6:30 PM</p>
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Ministries -->
+
+<section id="ministries" class="section">
+
+
+<h2>
+Our Ministries
+</h2>
+
+
+<div class="cards">
+
+
+<div>
+<i class="fa fa-praying-hands"></i>
+<h3>Prayer Ministry</h3>
+<p>Growing through prayer and intercession.</p>
+</div>
+
+
+<div>
+<i class="fa fa-users"></i>
+<h3>Youth Ministry</h3>
+<p>Building young people in faith.</p>
+</div>
+
+
+<div>
+<i class="fa fa-music"></i>
+<h3>Choir Ministry</h3>
+<p>Worship through music.</p>
+</div>
+
+
+<div>
+<i class="fa fa-child"></i>
+<h3>Children Ministry</h3>
+<p>Raising children in God's word.</p>
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- Sermons -->
+
+<section id="sermons" class="section">
+
+
+<h2>
+Latest Sermons
+</h2>
+
+
+<div class="sermon-card">
+
+<h3>
+The Power of Prayer
+</h3>
+
+<p>
+Preacher: Senior Pastor
+</p>
+
+<button>
+Watch Sermon
+</button>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Events -->
+
+<section id="events" class="section">
+
+
+<h2>
+Upcoming Events
+</h2>
+
+
+<div class="firebase-events"></div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Gallery -->
+
+<section id="gallery" class="section">
+
+
+<h2>
+Church Gallery
+</h2>
+
+
+<div class="gallery"></div>
+
+
+</section>
+
+<br>
+<br>
+<hr>
+<br>
+<br>
+
+<!-- =========================
+     TESTIMONIES SECTION
+========================= -->
+<section id="testimonies" class="testimonies-section">
+
+    <div class="testimonies-container">
+
+        <!-- Section heading -->
+        <div class="testimonies-heading">
+            <span class="testimonies-small-title">
+                <i class="fa-solid fa-heart"></i> Stories of God's Grace
+            </span>
+
+            <h2>Testimonies</h2>
+
+            <p>
+                See how God is working in the lives of His people.
+            </p>
+        </div>
+
+
+        <!-- Approved testimonies from Firebase -->
+        <div id="testimony-list" class="testimony-list">
+
+            <div class="testimony-loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <span>Loading testimonies...</span>
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SUBMIT TESTIMONY
+        ========================= -->
+
+        <div class="testimony-form-card">
+
+            <div class="testimony-form-top">
+
+                <div class="testimony-form-icon">
+                    <i class="fa-solid fa-hands-praying"></i>
+                </div>
+
+                <div>
+                    <h3>Share Your Testimony</h3>
+
+                    <p>
+                        Has God done something wonderful in your life?
+                        Share your testimony with us.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="testimony-approval-message">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <div>
+                    <strong>Your testimony is safe with us.</strong>
+
+                    <p>
+                        Every testimony is reviewed by the church administrator
+                        before it appears publicly on our website.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="testimony-form">
+
+
+                <!-- PHOTO -->
+                <div class="testimony-photo-area">
+
+                    <div
+                        class="testimony-photo-preview"
+                        id="testimony-photo-preview"
+                    >
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div class="testimony-photo-details">
+
+                        <h4>Add Your Photo</h4>
+
+                        <p>
+                            Add a clear photo of yourself so members
+                            can connect with your testimony.
+                        </p>
+
+
+                        <label
+                            for="testimony-photo"
+                            class="testimony-photo-button"
+                        >
+
+                            <i class="fa-solid fa-camera"></i>
+
+                            Choose Your Photo
+
+                        </label>
+
+
+                        <input
+                            id="testimony-photo"
+                            name="photo"
+                            type="file"
+                            accept="image/*"
+                            required
+                        >
+
+                        <small>
+                            JPG or PNG recommended.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NAME -->
+                <div class="testimony-field">
+
+                    <label for="testimony-name">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Your Name
+
+                    </label>
+
+                    <input
+                        id="testimony-name"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- TESTIMONY -->
+                <div class="testimony-field">
+
+                    <label for="testimony-text">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Your Testimony
+
+                    </label>
+
+                    <textarea
+                        id="testimony-text"
+                        name="testimony"
+                        rows="8"
+                        placeholder="Tell us what God has done in your life..."
+                        required
+                    ></textarea>
+
+                    <small class="testimony-field-help">
+                        Share your testimony honestly and encourage someone
+                        else through what God has done for you.
+                    </small>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    class="testimony-submit-button"
+                >
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit My Testimony
+
+                </button>
+
+
+                <p class="testimony-footer-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Your testimony will remain private until it has been
+                    approved by the church administrator.
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<hr>
+<br>
+<!-- Prayer Request -->
+
+
+<section id="prayer" class="prayer">
+
+
+<h2>
+Send Your Prayer Request
+</h2>
+
+
+<form>
+
+
+<input type="text" placeholder="Your Name">
+
+
+<input type="tel" placeholder="Phone Number">
+
+
+<textarea placeholder="Your Prayer Request"></textarea>
+
+
+<button>
+Submit Request
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- Announcements -->
+
+
+<section class="announcement">
+
+
+<h2>
+Latest Announcements
+</h2>
+
+
+<div class="announcement-list"></div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- Footer -->
+
+
+<footer>
+
+
+<h3>
+The Call Prayer Ministry
+</h3>
+
+
+<p>
+© 2026 All Rights Reserved
+</p>
+
+
+</footer>
+
+
+
+<script>
+const testimonyPhotoInput = document.getElementById("testimony-photo");
+const testimonyPhotoPreview = document.getElementById("testimony-photo-preview");
+if (testimonyPhotoInput && testimonyPhotoPreview) {
+  testimonyPhotoInput.addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => { testimonyPhotoPreview.innerHTML = `<img src="${reader.result}" alt="Photo preview">`; };
+    reader.readAsDataURL(file);
+  });
+}
+</script>
+<script type="module" src="firebase-content.js"></script>
+<script src="site-ui.js"></script>
+</body>
+</html>

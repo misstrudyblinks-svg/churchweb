@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | The Call Prayer Ministry</title>
+
+<link rel="stylesheet" href="css.css">
+<link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="images/BIPX3551.JPG">
+
+<h2>The Call Prayer Ministry</h2>
+
+</div>
+
+
+<ul class="menu">
+
+<li>
+<a href="dashboard.html">
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="members.html">
+<i class="fa fa-users"></i>
+Members
+</a>
+</li>
+
+
+<li>
+<a href="events.html">
+<i class="fa fa-calendar"></i>
+Events
+</a>
+</li>
+
+
+<li>
+<a href="sermons.html">
+<i class="fa fa-microphone"></i>
+Sermons
+</a>
+</li>
+
+
+<li class="active">
+<a href="gallery.html">
+<i class="fa fa-image"></i>
+Gallery
+</a>
+</li>
+
+
+<li>
+<a href="announcements.html">
+<i class="fa fa-bullhorn"></i>
+Announcements
+</a>
+</li>
+
+
+<li>
+<a href="login.html">
+<i class="fa fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+
+</ul>
+
+</aside>
+
+
+
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+
+<div class="topbar">
+
+<h2>
+<i class="fa fa-image"></i>
+Church Gallery
+</h2>
+
+</div>
+
+
+
+
+<!-- Upload Image Form -->
+
+<div class="form-container">
+
+
+<h2>Add Gallery Image</h2>
+<p style="margin:8px 0 18px;opacity:.75;">Images are compressed in your browser before being saved to Firestore. For best results, use clear JPG/PNG images under about 5 MB.</p>
+
+
+<form>
+
+
+<div class="row">
+
+
+<div class="input-group">
+
+<label>Image Title</label>
+
+<input type="text"
+placeholder="Example: Youth Conference">
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Category</label>
+
+
+<select>
+
+<option>Worship Service</option>
+
+<option>Conference</option>
+
+<option>Youth Ministry</option>
+
+<option>Outreach</option>
+
+<option>Other</option>
+
+</select>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>Description</label>
+
+<textarea rows="4"
+placeholder="Write image description"></textarea>
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>Upload Image</label>
+
+<input type="file" accept="image/*" id="gallery-image-input">
+
+<div id="gallery-preview" style="margin-top:15px;"></div>
+
+</div>
+
+
+
+<button class="save">
+
+<i class="fa fa-upload"></i>
+Upload Image
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Gallery Display -->
+
+
+<div class="gallery-grid"></div>
+
+
+</div>
+
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+<script src="site-ui.js"></script>
+</body>
+</html>

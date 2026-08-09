@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Call Prayer Ministry | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css.css">
+    <link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="images/BIPX3551.JPG" alt="Church Logo">
+            <h2>The Call Prayer Ministry</h2>
+        </div>
+
+        <ul class="menu">
+            <li class="active"><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+
+            <li><a href="register-member.html"><i class="fa-solid fa-user-plus"></i> Register Member</a></li>
+
+            <li><a href="members.html"><i class="fa-solid fa-users"></i> Members</a></li>
+
+            <li><a href="events.html"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+
+            <li><a href="sermons.html"><i class="fa-solid fa-microphone"></i> Sermons</a></li>
+
+            <li><a href="gallery.html"><i class="fa-solid fa-image"></i> Gallery</a></li>
+
+            <li><a href="announcements.html"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+
+            <li><a href="testimonies.html"><i class="fa-solid fa-heart"></i> Testimonies</a></li>
+            <li><a href="prayer-requests.html"><i class="fa-solid fa-hands-praying"></i> Prayer Requests</a></li>
+
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+
+            <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+
+            <br>
+            <hr>
+            <br>
+            <li>
+          <a href="index.html"><i class="fa fa-home"></i>  Home</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+
+            <div class="welcome">
+                <h1>Welcome, Admin 👋</h1>
+                <p>The Call Prayer Ministry Management System</p>
+            </div>
+
+            <div class="top-icons">
+                <i class="fa-solid fa-bell"></i>
+                <i class="fa-solid fa-envelope"></i>
+
+                <div class="admin-profile">
+                    <img src="images/WILP3762.PNG" alt="Admin">
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+
+            <div class="card">
+                <i class="fa-solid fa-users"></i>
+                <h2>320</h2>
+                <p>Total Members</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <h2>12</h2>
+                <p><a href="events.html">Upcoming Events</a></p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-hands-praying"></i>
+                <h2>28</h2>
+                <p>Prayer Requests</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-microphone"></i>
+                <h2>85</h2>
+                <p>Sermons</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="actions">
+
+                <a href="register-member.html" class="btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register Member
+                </a>
+
+                <a href="events.html" class="btn">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    Add Event
+                </a>
+
+                <a href="sermons.html" class="btn">
+                    <i class="fa-solid fa-upload"></i>
+                    Upload Sermon
+                </a>
+
+                <a href="announcements.html" class="btn">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    Announcement
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+
+<script src="site-ui.js"></script>
+</body>
+</html>

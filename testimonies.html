@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimonies | The Call Prayer Ministry</title>
+<link rel="stylesheet" href="css.css">
+<link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+.status-approved,.status-pending{padding:5px 9px;border-radius:12px;font-size:12px;font-weight:600}
+.status-approved{background:#dff7e5;color:#176b2c}.status-pending{background:#fff3cd;color:#856404}
+.approve{border:0;padding:7px 10px;border-radius:5px;cursor:pointer;margin-right:5px}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="logo"><img src="images/BIPX3551.JPG" alt=""><h2>The Call Prayer Ministry</h2></div>
+ <ul class="menu">
+  <li><a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a></li>
+  <li><a href="register-member.html"><i class="fa fa-user-plus"></i> Register Member</a></li>
+  <li><a href="members.html"><i class="fa fa-users"></i> Members</a></li>
+  <li><a href="events.html"><i class="fa fa-calendar"></i> Events</a></li>
+  <li><a href="sermons.html"><i class="fa fa-microphone"></i> Sermons</a></li>
+  <li><a href="gallery.html"><i class="fa fa-image"></i> Gallery</a></li>
+  <li><a href="announcements.html"><i class="fa fa-bullhorn"></i> Announcements</a></li>
+  <li class="active"><a href="testimonies.html"><i class="fa fa-heart"></i> Testimonies</a></li>
+  <li><a href="prayer-requests.html"><i class="fa fa-hands-praying"></i> Prayer Requests</a></li>
+  <li><a href="settings.html"><i class="fa fa-gear"></i> Settings</a></li>
+  <li><a href="login.html"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+ </ul>
+</aside>
+<div class="main-content">
+ <div class="topbar"><h2><i class="fa fa-heart"></i> Testimony Approval</h2></div>
+ <div class="table-container">
+  <h2>Member Testimonies</h2>
+  <p>New testimonies remain private until an administrator approves them.</p>
+  <table id="testimonies-table">
+   <thead><tr><th>Member</th><th>Testimony</th><th>Status</th><th>Actions</th></tr></thead>
+   <tbody><tr><td colspan="4">Loading testimonies...</td></tr></tbody>
+  </table>
+ </div>
+</div>
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+</body>
+</html>

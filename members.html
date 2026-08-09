@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | The Call Prayer Ministry</title>
+
+    <link rel="stylesheet" href="css.css">
+    <link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+    <link rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <img src="images/BIPX3551.JPG">
+        <h2>The Call Prayer Ministry</h2>
+    </div>
+
+
+    <ul class="menu">
+
+        <li>
+            <a href="dashboard.html">
+                <i class="fa fa-home"></i> Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="register-member.html">
+                <i class="fa fa-user-plus"></i> Register Member
+            </a>
+        </li>
+
+
+        <li class="active">
+            <a href="members.html">
+                <i class="fa fa-users"></i> Members
+            </a>
+        </li>
+
+
+        <li>
+            <a href="events.html">
+                <i class="fa fa-calendar"></i> Events
+            </a>
+        </li>
+
+
+        <li>
+            <a href="sermons.html">
+                <i class="fa fa-microphone"></i> Sermons
+            </a>
+        </li>
+
+
+        <li>
+            <a href="#" class="logout"></a>
+            <i class="fa fa-sign-out"></i> Logout
+            </a>
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+
+<div class="topbar">
+
+<h2>
+<i class="fa fa-users"></i>
+Registered Members
+</h2>
+
+
+<a href="register-member.html" class="btn">
+<i class="fa fa-user-plus"></i>
+Add Member
+</a>
+
+
+</div>
+
+
+
+<div class="table-container">
+
+
+<div class="search-box">
+
+<input type="search" placeholder="Search member...">
+
+</div>
+
+
+
+<table id="members-table">
+
+
+<thead>
+
+<tr>
+
+<th>Photo</th>
+<th>ID</th>
+<th>Name</th>
+<th>Gender</th>
+<th>Phone</th>
+<th>Ministry</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody id="members-body"><tr><td colspan="7">Loading members...</td></tr></tbody>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+<!-- <script src="announcements.js"></script> -->
+<!-- <script src="prayer.js"></script> -->
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Announcements | The Call Prayer Ministry</title>
+
+<link rel="stylesheet" href="css.css">
+<link rel="shortcut icon" href="images/BIPX3551.JPG" type="image/x-icon">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="images/BIPX3551.JPG">
+
+<h2>The Call Prayer Ministry</h2>
+
+</div>
+
+
+<ul class="menu">
+
+
+<li>
+<a href="dashboard.html">
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="members.html">
+<i class="fa fa-users"></i>
+Members
+</a>
+</li>
+
+
+<li>
+<a href="events.html">
+<i class="fa fa-calendar"></i>
+Events
+</a>
+</li>
+
+
+<li>
+<a href="sermons.html">
+<i class="fa fa-microphone"></i>
+Sermons
+</a>
+</li>
+
+
+<li>
+<a href="gallery.html">
+<i class="fa fa-image"></i>
+Gallery
+</a>
+</li>
+
+
+<li class="active">
+<a href="announcements.html">
+<i class="fa fa-bullhorn"></i>
+Announcements
+</a>
+</li>
+
+
+<li>
+<a href="prayer-requests.html">
+<i class="fa fa-hands-praying"></i>
+Prayer Requests
+</a>
+</li>
+
+
+<li>
+<a href="login.html">
+<i class="fa fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+
+<div class="topbar">
+
+<h2>
+<i class="fa fa-bullhorn"></i>
+Church Announcements
+</h2>
+
+</div>
+
+
+
+
+
+<!-- Add Announcement -->
+
+
+<div class="form-container">
+
+
+<h2>Create Announcement</h2>
+
+
+<form>
+
+
+<div class="row">
+
+
+<div class="input-group">
+
+<label>Announcement Title</label>
+
+<input type="text"
+placeholder="Enter title">
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Date</label>
+
+<input type="date">
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>Announcement Message</label>
+
+<textarea rows="6"
+placeholder="Write announcement details..."></textarea>
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>Announcement Image (Optional)</label>
+
+<input type="file">
+
+</div>
+
+
+
+
+<button class="save">
+
+<i class="fa fa-paper-plane"></i>
+Publish Announcement
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Announcement List -->
+
+
+<div class="table-container">
+
+
+<h2>Published Announcements</h2>
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Title</th>
+
+<th>Date</th>
+
+<th>Message</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody></tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+</div>
+
+
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="firebase-content.js"></script>
+<script src="site-ui.js"></script>
+</body>
+</html>
